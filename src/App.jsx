@@ -1,6 +1,5 @@
 import React from "react";
 import {
-  FaArrowDown,
   FaCreditCard,
   FaHeart,
   FaLeaf,
@@ -34,6 +33,29 @@ const features = [
   },
 ];
 
+const stats = [
+  {
+    value: "500+",
+    title: "Washes Completed",
+    description: "Across Gauteng & beyond",
+  },
+  {
+    value: "200+",
+    title: "Happy Customers",
+    description: "And counting every day",
+  },
+  {
+    value: "50+",
+    title: "Active Splashers",
+    description: "Trusted professionals",
+  },
+  {
+    value: "99%",
+    title: "Customer Satisfaction",
+    description: "We go above and beyond",
+  },
+];
+
 export default function App() {
   return (
     <div className="app-shell">
@@ -52,29 +74,16 @@ export default function App() {
           <h1>
             Splash <span>N Go</span>
           </h1>
-          <p className="hero-tagline">Effortless Clean, Speedy Gleam</p>
+          <p className="hero-tagline">
+            Effortless clean, speedy gleam — premium on-demand car care brought to your doorstep.
+          </p>
 
           <div className="hero-cta-row">
-            <a href="#download" className="btn btn-primary shimmer-cta">
-              Download the App
+            <a href="#how-it-works" className="btn btn-primary shimmer-cta">
+              See How It Works
             </a>
             <a href="#register" className="btn btn-secondary">
               Become a Splasher
-            </a>
-          </div>
-
-          <div className="store-links" id="download">
-            <a href="https://play.google.com/" target="_blank" rel="noopener noreferrer">
-              <img
-                src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
-                alt="Get it on Google Play"
-              />
-            </a>
-            <a href="https://www.apple.com/app-store/" target="_blank" rel="noopener noreferrer">
-              <img
-                src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
-                alt="Download on the App Store"
-              />
             </a>
           </div>
 
@@ -84,10 +93,22 @@ export default function App() {
           </p>
         </section>
 
-        <div className="scroll-indicator">
-          <span>See How It Works</span>
-          <FaArrowDown />
-        </div>
+        <section className="stats-section glass card-lift">
+          <span className="pill-badge">By The Numbers</span>
+          <h2 className="section-title stats-title">
+            Proven <span>Results</span>
+          </h2>
+          <div className="stats-grid">
+            {stats.map((stat) => (
+              <article className="glass card-lift stat-card" key={stat.title}>
+                <p className="stat-value">{stat.value}</p>
+                <div className="stat-underline" />
+                <h3>{stat.title}</h3>
+                <p>{stat.description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
 
         <HowItWorks />
 

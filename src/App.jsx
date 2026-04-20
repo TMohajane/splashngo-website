@@ -1,87 +1,141 @@
 import React from "react";
-import NavBar from "./components/NavBar";
+import {
+  FaArrowDown,
+  FaCreditCard,
+  FaHeart,
+  FaLeaf,
+  FaMapMarkedAlt,
+  FaUserShield,
+} from "react-icons/fa";
+import "./App.css";
 import HowItWorks from "./components/HowItWorks";
-import { FaArrowDown } from "react-icons/fa";
+import NavBar from "./components/NavBar";
+
+const features = [
+  {
+    title: "Eco-Friendly",
+    description: "Water-saving techniques and environmentally conscious products in every wash.",
+    icon: FaLeaf,
+  },
+  {
+    title: "Trusted Pros",
+    description: "Background-checked Splashers trained to deliver consistent, premium quality.",
+    icon: FaUserShield,
+  },
+  {
+    title: "Cashless",
+    description: "Secure in-app payments make every service fast, safe, and frictionless.",
+    icon: FaCreditCard,
+  },
+  {
+    title: "Real-Time Tracking",
+    description: "Know exactly when your Splasher is arriving with live service updates.",
+    icon: FaMapMarkedAlt,
+  },
+];
 
 export default function App() {
   return (
-    <div className="bg-gradient-to-br from-black via-gray-900 to-yellow-900 min-h-screen flex flex-col items-center relative">
-      {/* Top-left persistent logo with a subtle ring */}
-      <a
-        href="/"
-        className="fixed top-4 left-4 z-50 flex items-center"
-        style={{ width: '48px', height: '48px' }}
-      >
-        <img
-          src="/splash_logo.jpg"
-          alt="Splash n Go logo"
-          className="w-12 h-12 rounded-full shadow-lg ring-4 ring-yellow-400"
-          style={{ objectFit: "cover" }}
-        />
+    <div className="app-shell">
+      <div className="premium-orb premium-orb--one" />
+      <div className="premium-orb premium-orb--two" />
+      <div className="premium-orb premium-orb--three" />
+
+      <a href="/" className="top-logo" aria-label="Splash n Go logo">
+        <img src="/splash_logo.jpg" alt="Splash n Go logo" />
       </a>
 
       <NavBar />
 
-      {/* Card Hero Section */}
-      <main className="pt-32 pb-16 w-full flex flex-col items-center justify-center px-2">
-        <div className="bg-black/80 rounded-2xl shadow-2xl px-8 py-12 max-w-2xl w-full flex flex-col items-center border border-yellow-900/30">
-          <h1 className="text-5xl md:text-6xl font-extrabold text-white text-center mb-3 drop-shadow-lg tracking-tight">
-            Splash <span className="text-yellow-400 font-normal">N Go</span>
+      <main className="main-content">
+        <section className="hero-card glass glow-soft animate-fade-in-up">
+          <h1>
+            Splash <span>N Go</span>
           </h1>
-          <p className="text-xl md:text-2xl text-yellow-100 text-center mb-8 font-light tracking-wide">
-            Effortless Clean, Speedy Gleam
-          </p>
+          <p className="hero-tagline">Effortless Clean, Speedy Gleam</p>
 
-          {/* Call to Action */}
-          <div className="mb-8 flex flex-col md:flex-row gap-4 w-full justify-center">
-            <a
-              href="#download"
-              className="bg-gradient-to-r from-yellow-400 to-yellow-300 hover:from-yellow-300 hover:to-yellow-200 text-black font-bold px-8 py-3 rounded-lg shadow-lg text-lg transition duration-300 transform hover:scale-105 text-center"
-            >
+          <div className="hero-cta-row">
+            <a href="#download" className="btn btn-primary shimmer-cta">
               Download the App
             </a>
-            <a
-              href="#register"
-              className="bg-gray-900 hover:bg-gray-800 text-white font-bold px-8 py-3 rounded-lg shadow-inner text-lg border-2 border-yellow-400 transition duration-300 text-center"
-            >
+            <a href="#register" className="btn btn-secondary">
               Become a Splasher
             </a>
           </div>
 
-          {/* App Store & Play Store buttons */}
-          <div className="flex flex-row gap-4 mb-8" id="download">
+          <div className="store-links" id="download">
             <a href="https://play.google.com/" target="_blank" rel="noopener noreferrer">
               <img
                 src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
                 alt="Get it on Google Play"
-                className="h-12 hover:opacity-80 transition duration-200"
               />
             </a>
             <a href="https://www.apple.com/app-store/" target="_blank" rel="noopener noreferrer">
               <img
                 src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
                 alt="Download on the App Store"
-                className="h-12 hover:opacity-80 transition duration-200"
               />
             </a>
           </div>
 
-          {/* Description */}
-          <p className="text-gray-300 max-w-xl text-center mb-4 text-lg">
-            Splash n Go is your on-demand mobile car wash and cleaning service.
-            Book a wash wherever you are, and a trusted Splasher will come to you—fast, easy, and secure.
+          <p className="hero-description">
+            Splash n Go is your on-demand mobile car wash and cleaning service. Book a wash wherever
+            you are, and a trusted Splasher comes to you fast, easy, and secure.
           </p>
+        </section>
+
+        <div className="scroll-indicator">
+          <span>See How It Works</span>
+          <FaArrowDown />
         </div>
 
-        {/* Animated scroll indicator */}
-        <div className="mt-8 flex flex-col items-center animate-bounce text-yellow-400">
-          <span className="text-xs uppercase tracking-widest mb-1">See How It Works</span>
-          <FaArrowDown className="text-2xl" />
-        </div>
+        <HowItWorks />
+
+        <section className="features-section">
+          <h2 className="section-title">Why Splash N Go</h2>
+          <div className="gold-divider" />
+          <div className="features-grid">
+            {features.map((feature) => {
+              const Icon = feature.icon;
+              return (
+                <article key={feature.title} className="glass card-lift feature-card">
+                  <Icon className="feature-icon" />
+                  <h3>{feature.title}</h3>
+                  <p>{feature.description}</p>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+
+        <section id="register" className="register-section">
+          <div className="glass card-lift register-card">
+            <h2>Become a Splasher</h2>
+            <p>
+              Join the Splash N Go network, set flexible hours, and earn by delivering premium car care.
+            </p>
+            <a href="/become-a-splasher.html" className="btn btn-primary shimmer-cta">
+              Register as a Splasher
+            </a>
+          </div>
+        </section>
       </main>
 
-      {/* How It Works Section */}
-      <HowItWorks />
+      <footer className="premium-footer">
+        <p>© 2025 Splash N Go. All rights reserved.</p>
+        <p className="footer-links">
+          <a href="/terms.html">Terms</a>
+          <span>|</span>
+          <a href="/privacy.html">Privacy</a>
+          <span>|</span>
+          <a href="/refunds.html">Refunds</a>
+          <span>|</span>
+          <a href="/contact.html">Contact</a>
+        </p>
+        <p className="footer-signature">
+          Created with <FaHeart aria-label="love" /> by C401 Studios
+        </p>
+      </footer>
     </div>
   );
 }

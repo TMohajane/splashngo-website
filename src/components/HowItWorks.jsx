@@ -3,7 +3,7 @@ import { FaBell, FaCheckCircle, FaMobileAlt, FaMoneyBillWave } from "react-icons
 
 const userSteps = [
   {
-    title: "Open the Splash n Go App",
+    title: "Open the Splash N Go App",
     description: "Enter your location and choose your preferred wash package in seconds.",
     icon: FaMobileAlt,
   },

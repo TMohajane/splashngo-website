@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { FaBars, FaTimes } from "react-icons/fa";
 
 const navLinks = [
@@ -12,16 +12,30 @@ const navLinks = [
 export default function NavBar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
+  const lastYRef = useRef(0);
+  const latestYRef = useRef(0);
+  const frameRef = useRef(0);
 
   useEffect(() => {
-    let lastY = window.scrollY;
+    lastYRef.current = window.scrollY;
+    latestYRef.current = window.scrollY;
     const handleScroll = () => {
-      const y = window.scrollY;
-      setIsHidden(y > lastY && y > 80);
-      lastY = y;
+      latestYRef.current = window.scrollY;
+      if (frameRef.current) return;
+      frameRef.current = window.requestAnimationFrame(() => {
+        const y = latestYRef.current;
+        setIsHidden(y > lastYRef.current && y > 80);
+        lastYRef.current = y;
+        frameRef.current = 0;
+      });
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (frameRef.current) {
+        window.cancelAnimationFrame(frameRef.current);
+      }
+    };
   }, []);
 
   return (

@@ -23,17 +23,26 @@
 
   if (!navbar) return;
 
-  let lastScrollY = window.scrollY;
+  const scrollState = { lastY: 0, currentY: 0, ticking: false };
+
+  const syncNavbar = () => {
+    if (scrollState.currentY > scrollState.lastY && scrollState.currentY > 80) {
+      navbar.style.transform = "translateY(-120%)";
+    } else {
+      navbar.style.transform = "translateY(0)";
+    }
+    scrollState.lastY = scrollState.currentY;
+    scrollState.ticking = false;
+  };
+
   window.addEventListener(
     "scroll",
     () => {
-      const currentY = window.scrollY;
-      if (currentY > lastScrollY && currentY > 80) {
-        navbar.style.transform = "translateY(-120%)";
-      } else {
-        navbar.style.transform = "translateY(0)";
+      scrollState.currentY = window.scrollY;
+      if (!scrollState.ticking) {
+        scrollState.ticking = true;
+        window.requestAnimationFrame(syncNavbar);
       }
-      lastScrollY = currentY;
     },
     { passive: true }
   );

@@ -4,295 +4,90 @@
   <meta charset="utf-8" />
   <title>Become a Splasher — Splash N Go</title>
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <link rel="icon" type="image/jpeg" href="/splash_logo.jpg">
-  <style>
-    :root{
-      --bg:#0b0b0b;
-      --panel:#232323;
-      --accent:#ffe066;
-      --muted:#c7b76a;
-      --card-radius:12px;
-      --max-width:1000px;
-      --gap:1rem;
-    }
-
-    /* Basic page */
-    html,body{height:100%;margin:0;padding:0;background:var(--bg);color:#fff;font-family:'Segoe UI',system-ui,sans-serif}
-    .fixed-logo {
-      position: fixed;
-      top: 16px;
-      left: 16px;
-      z-index: 120;
-      width: 44px; height: 44px;
-      background: #111;
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      border: 3px solid var(--accent);
-      box-shadow:0 6px 18px rgba(0,0,0,0.6);
-    }
-    .fixed-logo img { width:36px;height:36px;object-fit:cover;border-radius:8px }
-
-    /* NAVBAR */
-    .navbar {
-      display:flex;
-      justify-content:flex-end;
-      align-items:center;
-      gap:1rem;
-      padding:1.1rem 1rem;
-      border-bottom: 1px solid rgba(255,224,102,0.06);
-      position:sticky; top:0; z-index:100;
-      background: rgba(0,0,0,0.35);
-      backdrop-filter: blur(6px);
-    }
-    .nav-links { display:flex; gap:.6rem; flex-wrap:wrap; }
-    .nav-links a { color:var(--accent); text-decoration:none; font-weight:600; padding:.45rem .7rem; border-radius:8px; font-size:0.98rem; }
-    .nav-links a:hover { background:var(--accent); color:#111; }
-
-    /* Main wrap */
-    .wrap{
-      max-width:var(--max-width);
-      margin:1.25rem auto;
-      padding:1.25rem;
-      background:linear-gradient(180deg, rgba(255,224,102,0.02), rgba(0,0,0,0.03));
-      border-radius:14px;
-      box-shadow:0 10px 40px rgba(0,0,0,0.6);
-      border:1px solid rgba(255,224,102,0.03);
-    }
-
-    header{display:flex;gap:1rem;align-items:center;margin-bottom:1rem}
-    .logo{width:56px;height:56px;border-radius:10px;overflow:hidden;border:3px solid var(--accent)}
-    .logo img{width:100%;height:100%;object-fit:cover;display:block}
-    h1{margin:.1rem 0;font-size:1.4rem;color:var(--accent)}
-    p.lead{margin:0;color:var(--muted);font-size:0.96rem}
-
-    /* Two column layout (right column becomes full width on small screens) */
-    .grid{display:grid;grid-template-columns:1fr 360px;gap:1rem;align-items:start}
-    @media (max-width:920px){
-      .grid{grid-template-columns:1fr}
-      .wrap{margin:0.6rem; padding:0.9rem}
-    }
-
-    /* Cards / sections */
-    .card{background:var(--panel);padding:0.9rem;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,0.45)}
-    h2{margin:0 0 .5rem 0;color:var(--accent);font-size:1rem}
-    ul{margin:.5rem 0 0 1rem;padding:0}
-    li{margin:.45rem 0;color:#fff;line-height:1.4;font-size:0.95rem}
-    .badge{display:inline-block;background:#111;padding:.2rem .5rem;border-radius:8px;color:var(--accent);font-weight:700;font-size:.85rem;margin-right:.5rem}
-    .benefits-list{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem}
-    @media (max-width:600px){ .benefits-list{grid-template-columns:1fr} }
-
-    /* Screenshot gallery: responsive, full-width images on small screens */
-    .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin-top:.5rem}
-    .screenshot{background:#0f0f0f;border-radius:10px;overflow:hidden;border:1px solid rgba(255,224,102,0.04);display:flex;flex-direction:column}
-    .screenshot img{
-      display:block;
-      width:100%;
-      height:auto;              /* let images be intrinsic height */
-      object-fit:cover;
-      max-height: 60vh;         /* avoid huge tall images on desktop */
-    }
-    .caption{padding:.5rem .6rem;font-size:.88rem;color:var(--muted);background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent)}
-
-    @media (max-width:920px){
-      /* single-column gallery on phones, images full width and taller */
-      .gallery{grid-template-columns:1fr}
-      .screenshot img{max-height:none; height:auto}
-      .screenshot{border-radius:10px}
-    }
-
-    /* contact box */
-    .contact-box{display:flex;flex-direction:column;gap:.5rem;align-items:flex-start}
-    .contact-box a{color:var(--accent);text-decoration:none;font-weight:700}
-    .contact-row{display:flex;gap:.5rem;align-items:center}
-    .phone, .email { background:#0c0c0c;padding:.45rem .6rem;border-radius:8px;border:1px solid rgba(255,255,255,0.03);font-weight:700;font-size:.95rem }
-
-    /* App badges */
-    .store-links{display:flex;gap:.5rem;align-items:center}
-    .store-links img{height:44px;display:block}
-
-    /* small adjustments */
-    .steps{display:flex;flex-direction:column;gap:.5rem}
-    .step{display:flex;gap:.65rem;align-items:flex-start}
-    .step .num{width:34px;height:34px;border-radius:50%;background:rgba(255,224,102,0.08);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:800}
-    .footnote{margin-top:1rem;color:var(--muted);font-size:0.9rem}
-
-    /* make sure links are touch-friendly on mobile */
-    a{ -webkit-tap-highlight-color: rgba(255,224,102,0.12) }
-  </style>
+  <link rel="icon" type="image/jpeg" href="/splash_logo.jpg" />
+  <link rel="stylesheet" href="/premium.css" />
 </head>
 <body>
-  <a href="index.html" class="fixed-logo" aria-label="Splash N Go home">
-    <img src="/splash_logo.jpg" alt="Splash N Go logo" />
-  </a>
+  <div class="page-shell">
+    <div class="orb orb--one"></div>
+    <div class="orb orb--two"></div>
 
-  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
-    <div class="nav-links" role="menubar" aria-label="Site links">
-      <a href="index.html" role="menuitem">Home</a>
-      <a href="contact.html" role="menuitem">Contact</a>
-      <a href="terms.html" role="menuitem">Terms</a>
-      <a href="privacy.html" role="menuitem">Privacy</a>
-      <a href="refunds.html" role="menuitem">Refunds</a>
-    </div>
-  </nav>
+    <a href="index.html" class="fixed-logo" aria-label="Splash N Go home">
+      <img src="/splash_logo.jpg" alt="Splash N Go logo" />
+    </a>
 
-  <main class="wrap" role="main">
-    <header>
-      <div class="logo" aria-hidden="true"><img src="/splash_logo.jpg" alt="Splash N Go logo"></div>
-      <div>
-        <h1>Become a Splasher — Join Splash N Go</h1>
-        <p class="lead">Email to apply — we’ll create your account, email your login details, then you simply log in and start earning.</p>
+    <nav class="navbar" id="navbar">
+      <div class="nav-inner">
+        <div class="nav-links" id="nav-links">
+          <a href="index.html">Home</a>
+          <a href="contact.html">Contact</a>
+          <a href="terms.html">Terms</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="refunds.html">Refund Policy</a>
+        </div>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" type="button">☰</button>
       </div>
-    </header>
+    </nav>
 
-    <div class="grid">
-      <section>
-        <article class="card" aria-labelledby="criteriaHeading">
-          <h2 id="criteriaHeading"><span class="badge">1</span>Qualifying criteria</h2>
+    <main class="page-content">
+      <section class="reveal glass premium-card card-lift" style="text-align:center;">
+        <span class="pill-badge">Become a Splasher</span>
+        <h1 class="section-title" style="margin-top:0.8rem;">Join the <span class="accent">Splash N Go</span> Team</h1>
+        <p class="section-subtitle">Email to apply — we’ll create your account, send your login details, and help you start earning quickly.</p>
+      </section>
+
+      <section class="reveal split-grid" style="margin-top:1rem;">
+        <article class="glass premium-card card-lift">
+          <h2 class="section-title" style="font-size:1.55rem;">Qualifying criteria</h2>
           <ul>
             <li>Age: 18+</li>
             <li>Valid government-issued ID / driver's licence</li>
             <li>Android or iOS smartphone with internet</li>
             <li>Preferably a bakkie/utility vehicle</li>
-            <li>Access to generator & water where required</li>
+            <li>Access to generator &amp; water where required</li>
             <li>Willing to pass background check</li>
             <li>Reliable, punctual, able to work independently</li>
           </ul>
         </article>
 
-        <article class="card" style="margin-top:.9rem" aria-labelledby="benefitsHeading">
-          <h2 id="benefitsHeading"><span class="badge">2</span>Benefits of joining</h2>
-          <div class="benefits-list" role="list">
-            <div role="listitem">
-              <strong>Flexible hours</strong>
-              <div style="color:var(--muted)">Work when you want.</div>
-            </div>
-            <div role="listitem">
-              <strong>Weekly payouts</strong>
-              <div style="color:var(--muted)">Payouts processed weekly with clear reporting.</div>
-            </div>
-            <div role="listitem">
-              <strong>Support & training</strong>
-              <div style="color:var(--muted)">Onboarding and guides to help you perform well.</div>
-            </div>
-            <div role="listitem">
-              <strong>App bookings</strong>
-              <div style="color:var(--muted)">Receive jobs and track earnings. Splash N Go retains 15% commission.</div>
-            </div>
-          </div>
-        </article>
-
-        <article class="card" style="margin-top:.9rem" aria-labelledby="screensHeading">
-          <h2 id="screensHeading"><span class="badge">3</span>App screenshots & instructions</h2>
-
-          <p style="margin:.4rem 0;color:var(--muted)">Example app screens. Tap each image to view full size on mobile.</p>
-
-          <div class="gallery" aria-hidden="false">
-            <figure class="screenshot">
-              <img src="/app-home.jpg"
-                   alt="App Home — Available jobs list"
-                   loading="lazy" />
-              <figcaption class="caption">Available jobs — tap to view and accept.</figcaption>
-            </figure>
-
-            <figure class="screenshot">
-              <img src="/job-details.jpg"
-                   alt="Job details with customer location"
-                   loading="lazy" />
-              <figcaption class="caption">Job details — customer info & address.</figcaption>
-            </figure>
-
-            <figure class="screenshot">
-              <img src="/on-route.jpg"
-                   alt="On route and arrival statuses"
-                   loading="lazy" />
-              <figcaption class="caption">Update status (En route, Washing, Completed).</figcaption>
-            </figure>
-
-            <figure class="screenshot">
-              <img src="/earnings.jpg"
-                   alt="Earnings and history screen"
-                   loading="lazy" />
-              <figcaption class="caption">Earnings & payout history (weekly payouts).</figcaption>
-            </figure>
-          </div>
-
-          <div style="margin-top:.8rem" class="steps" aria-labelledby="howToHeading">
-            <h2 id="howToHeading" style="margin-top:.6rem"><span class="badge">4</span>How to get started</h2>
-            <div class="step"><div class="num">1</div><div><strong>Email to apply</strong><div style="color:var(--muted)">Include ID photo, vehicle info and contact number.</div></div></div>
-            <div class="step"><div class="num">2</div><div><strong>Admin review</strong><div style="color:var(--muted)">We’ll verify and create your account.</div></div></div>
-            <div class="step"><div class="num">3</div><div><strong>Receive login</strong><div style="color:var(--muted)">Admin emails your account details.</div></div></div>
-            <div class="step"><div class="num">4</div><div><strong>Login & work</strong><div style="color:var(--muted)">Log in to the app and start accepting jobs.</div></div></div>
-          </div>
+        <article class="glass premium-card card-lift">
+          <h2 class="section-title" style="font-size:1.55rem;">Benefits of joining</h2>
+          <ul>
+            <li><strong>Flexible hours:</strong> Work when you want.</li>
+            <li><strong>Weekly payouts:</strong> Payouts processed weekly with clear reporting.</li>
+            <li><strong>Support &amp; training:</strong> Onboarding and guides to help you perform well.</li>
+            <li><strong>App bookings:</strong> Receive jobs and track earnings. Splash N Go retains 15% commission.</li>
+          </ul>
         </article>
       </section>
 
-      <aside class="card" aria-labelledby="contactHeading">
-        <h2 id="contactHeading"><span class="badge">Contact & Register</span></h2>
+      <section class="reveal glass premium-card card-lift" style="margin-top:1rem;">
+        <h2 class="section-title" style="font-size:1.55rem;">How to get started</h2>
+        <ol>
+          <li>Email to apply with your ID photo, vehicle info, and contact number.</li>
+          <li>Admin review and account setup.</li>
+          <li>Receive your login credentials via email.</li>
+          <li>Log in to the app and start accepting jobs.</li>
+        </ol>
+        <p style="color:#d0c7a9;">Contact us: <a href="mailto:info@splashngo.co.za" style="color:#ffe066;font-weight:700;">info@splashngo.co.za</a></p>
+      </section>
+    </main>
 
-        <div class="contact-box">
-          <p style="margin:0 .2rem 0 0;color:var(--muted)">Registration is by email only. We will review and contact you with next steps.</p>
+    <footer class="premium-footer">
+      <p>© 2025 Splash N Go. All rights reserved.</p>
+      <p class="footer-links">
+        <a href="terms.html">Terms</a>
+        <span>|</span>
+        <a href="privacy.html">Privacy</a>
+        <span>|</span>
+        <a href="refunds.html">Refunds</a>
+        <span>|</span>
+        <a href="contact.html">Contact</a>
+      </p>
+      <p class="footer-signature">Created with ❤️ by C401 Studios</p>
+    </footer>
+  </div>
 
-          <div class="contact-row" style="margin-top:.5rem">
-            <div class="email">Email</div>
-            <div><a href="mailto:info@splashngo.co.za">info@splashngo.co.za</a></div>
-          </div>
-
-          <div style="margin-top:.6rem;color:var(--muted)">
-            <strong>Please include:</strong>
-            <ul style="margin:.5rem 0 0 1rem;color:#fff">
-              <li>Full name & phone number</li>
-              <li>City / suburb</li>
-              <li>Vehicle (bakkie/utility) — Yes / No</li>
-              <li>Photos of ID and vehicle</li>
-            </ul>
-          </div>
-
-          <hr style="width:100%;border:none;border-top:1px solid rgba(255,224,102,0.03);margin:1rem 0">
-
-          <div>
-            <strong style="color:var(--accent)">Download the app</strong>
-            <div class="store-links" style="margin-top:.5rem">
-              <a href="https://play.google.com/" target="_blank" rel="noopener noreferrer">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play" />
-              </a>
-              <a href="https://www.apple.com/app-store/" target="_blank" rel="noopener noreferrer">
-                <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="App Store" />
-              </a>
-            </div>
-          </div>
-
-          <div style="margin-top:1rem;color:var(--muted);font-size:.95rem">
-            Payouts weekly. Splash N Go retains 15% commission. After you apply by email and we create your account, we'll email your login details — log in and start earning.
-          </div>
-        </div>
-      </aside>
-    </div>
-  </main>
-
-  <script>
-    // navbar hide/show (same behavior as index)
-    let lastScrollY = window.scrollY;
-    const navbar = document.getElementById('navbar');
-
-    window.addEventListener('scroll', () => {
-      if (!navbar) return;
-      if (window.scrollY > lastScrollY && window.scrollY > 50) {
-        navbar.style.transform = 'translateY(-120%)';
-        navbar.style.transition = 'transform 0.35s';
-      } else {
-        navbar.style.transform = 'translateY(0)';
-        navbar.style.transition = 'transform 0.35s';
-      }
-      lastScrollY = window.scrollY;
-    });
-
-    // Allow tapping images on mobile to open full-size in a new tab
-    document.querySelectorAll('.screenshot img').forEach(img => {
-      img.style.cursor = 'zoom-in';
-      img.addEventListener('click', () => {
-        window.open(img.src, '_blank');
-      });
-    });
-  </script>
+  <script src="/premium.js"></script>
 </body>
 </html>

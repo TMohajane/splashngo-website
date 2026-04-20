@@ -1,22 +1,32 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { FaBars, FaTimes } from "react-icons/fa";
 
 const navLinks = [
-  { href: "#how-it-works", label: "How It Works" },
-  { href: "#download", label: "Download" },
-  { href: "#register", label: "Become a Splasher" },
+  { href: "/", label: "Home" },
+  { href: "/contact.html", label: "Contact" },
+  { href: "/terms.html", label: "Terms" },
+  { href: "/privacy.html", label: "Privacy" },
+  { href: "/refunds.html", label: "Refund Policy" },
 ];
 
 export default function NavBar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isHidden, setIsHidden] = useState(false);
+
+  useEffect(() => {
+    let lastY = window.scrollY;
+    const handleScroll = () => {
+      const y = window.scrollY;
+      setIsHidden(y > lastY && y > 80);
+      lastY = y;
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
-    <nav className="nav-shell">
+    <nav className={`nav-shell ${isHidden ? "is-hidden" : ""}`}>
       <div className="nav-inner">
-        <a href="/" className="nav-brand">
-          Splash <span>N Go</span>
-        </a>
-
         <button
           className="nav-toggle"
           onClick={() => setIsOpen((open) => !open)}
@@ -27,7 +37,7 @@ export default function NavBar() {
 
         <div className="nav-links desktop-nav">
           {navLinks.map((link) => (
-            <a key={link.href} href={link.href} className="nav-link nav-link-premium">
+            <a key={link.href} href={link.href} className="nav-link">
               {link.label}
             </a>
           ))}

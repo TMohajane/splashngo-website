@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Contact Us - Splash N Go</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="icon" type="image/jpeg" href="splash_logo.jpg">
+    <style>
+        /* --- your existing styles unchanged --- */
+        body { background:#111; color:#fff; font-family:'Segoe UI',system-ui,sans-serif; margin:0; padding:0; min-height:100vh;}
+        .container { max-width:600px; margin:3rem auto 2rem auto; background:rgba(40,40,40,0.95); padding:2.5rem 1.5rem; border-radius:14px; box-shadow:0 2px 32px #ffe06611;}
+        h1 { color:#ffe066; font-size:2.2rem; margin-bottom:0.5rem; text-align:center;}
+        p.subtitle { text-align:center; color:#ffe066bb; margin-bottom:2rem;}
+        a { color:#ffe066;} strong { color:#ffe066;}
+        form { display:flex; flex-direction:column; gap:1.2rem;}
+        label { font-weight:500; margin-bottom:0.3rem; color:#ffe066;}
+        input, select, textarea { border-radius:7px; border:1px solid #ffe06644; padding:0.9em 1em; font-size:1rem; background:#232323; color:#ffe066; width:100%; margin-top:0.15em; box-sizing:border-box; transition:border 0.18s;}
+        input:focus, textarea:focus { border:1.5px solid #ffe066cc; outline:none; background:#222;}
+        textarea { min-height:120px; resize:vertical;}
+        button { background:linear-gradient(90deg,#ffe066,#ffd700); color:#222; border:none; border-radius:7px; padding:1em 2em; font-size:1.1rem; font-weight:bold; margin-top:0.5em; cursor:pointer; transition:background 0.18s,color 0.18s,transform 0.18s; box-shadow:0 2px 12px #ffe06622;}
+        button:hover { background:#ffe066; color:#111; transform:scale(1.03);}
+        .fixed-logo { position:fixed; top:24px; left:40px; z-index:100; width:48px; height:48px; background:#111; border-radius:50%; box-shadow:0 0 16px #ffe06677; display:flex; align-items:center; justify-content:center; border:4px solid #ffe066;}
+        .fixed-logo img { width:36px; height:36px; border-radius:50%; object-fit:cover;}
+        .navbar { display:flex; justify-content:flex-end; align-items:center; gap:2rem; padding:2rem 2rem 1rem 2rem; border-bottom:2px solid #ffe06655; background:#111; position:sticky; top:0; z-index:50; margin-bottom:1rem;}
+        .nav-links a { color:#ffe066; text-decoration:none; font-weight:600; font-size:1.1rem; transition:color 0.2s; padding:0.5em 1em; border-radius:6px;}
+        .nav-links a:hover { background:#ffe066; color:#111;}
+        @media (max-width:700px){ .navbar{flex-direction:column; gap:1rem; padding:1.2rem 0.5rem 1rem 0.5rem;} .fixed-logo{left:12px; top:12px; width:36px; height:36px;} .fixed-logo img{width:28px; height:28px;}}
+        footer { text-align:center; color:#ffe066cc; padding:2rem 0 1rem 0; font-size:1rem; margin-top:4rem; letter-spacing:1px;}
+        footer a { color:#ffe066; text-decoration:underline;}
+    </style>
+</head>
+<body>
+    <a href="index.html" class="fixed-logo">
+      <img src="/splash_logo.jpg" alt="Splash N Go logo" />
+    </a>
+    <nav class="navbar" id="navbar">
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="contact.html">Contact</a>
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="refunds.html">Refund Policy</a>
+
+      </div>
+    </nav>
+    <div class="container">
+        <h1>Contact Splash N Go</h1>
+        <p class="subtitle">We're here to help! Please fill out the form below with your inquiry.</p>
+
+        <form id="contactForm">
+            <label for="name"><b>Full Name*</b></label>
+            <input id="name" name="name" type="text" required />
+
+            <label for="email"><b>Email Address*</b></label>
+            <input id="email" name="email" type="email" required />
+
+            <label for="subject"><b>Subject</b></label>
+            <input id="subject" name="subject" type="text" />
+
+            <label for="message"><b>Your Message*</b></label>
+            <textarea id="message" name="message" required></textarea>
+
+            <button type="submit">Send Message</button>
+        </form>
+
+        <p style="text-align:center; margin-top: 2rem; color: #ccc;">
+            Alternatively email us on<br>
+            <strong style="font-size: 1.1em;">Email: <a href="mailto:info@splashngo.co.za">info@splashngo.co.za</a></strong>
+        </p>
+    </div>
+    <footer>
+        &copy; 2025 Splash N Go. All rights reserved. &nbsp;
+        <a href="terms.html">Terms</a> |
+        <a href="privacy.html">Privacy</a> |
+        <a href="refunds.html">Refunds</a> |
+        <a href="contact.html">Contact</a>
+    </footer>
+
+    <!-- Firebase scripts -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+    <script>
+        // ✅ Full Firebase config (replace with your actual values from Firebase console)
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "splash-n-go.firebaseapp.com",
+            projectId: "splash-n-go",
+            storageBucket: "splash-n-go.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        // Debug check
+        console.log("Firebase initialized:", firebase.apps.length);
+
+        document.getElementById('contactForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const data = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value.trim().toLowerCase(),
+                subject: document.getElementById('subject').value || '(No Subject)',
+                message: document.getElementById('message').value,
+                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            };
+
+            try {
+                await db.collection("contact_messages").add(data);
+                alert("Message sent successfully! We will get back to you soon.");
+                this.reset();
+            } catch (error) {
+                console.error("Error writing document: ", error);
+                alert("There was an error submitting your message: " + error.message);
+            }
+        });
+    </script>
+</body>
+</html>

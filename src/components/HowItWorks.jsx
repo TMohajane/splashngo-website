@@ -1,43 +1,75 @@
 import React from "react";
+import { FaBell, FaCheckCircle, FaMobileAlt, FaMoneyBillWave } from "react-icons/fa";
+
+const userSteps = [
+  {
+    title: "Open the Splash n Go App",
+    description: "Enter your location and choose your preferred wash package in seconds.",
+    icon: FaMobileAlt,
+  },
+  {
+    title: "Request a Service",
+    description: "Choose your service and get matched quickly with a trusted nearby Splasher.",
+    icon: FaBell,
+  },
+  {
+    title: "Enjoy a Gleaming Car",
+    description: "Your car is cleaned right where you are, then payment is completed securely in-app.",
+    icon: FaCheckCircle,
+  },
+];
+
+const splasherSteps = [
+  {
+    title: "Get Notified",
+    description: "Receive real-time service requests in your area on your phone.",
+    icon: FaBell,
+  },
+  {
+    title: "Accept Jobs",
+    description: "Review job details and accept services that fit your schedule.",
+    icon: FaCheckCircle,
+  },
+  {
+    title: "Provide Service & Get Paid",
+    description: "Deliver premium service and receive secure cashless payouts directly in-app.",
+    icon: FaMoneyBillWave,
+  },
+];
+
+function StepList({ title, steps }) {
+  return (
+    <div>
+      <h3 className="how-subtitle">{title}</h3>
+      <ol className="steps-list">
+        {steps.map((step, index) => {
+          const Icon = step.icon;
+          return (
+            <li key={step.title} className="glass card-lift step-card">
+              <span className="step-badge">{index + 1}</span>
+              <div>
+                <div className="step-title-row">
+                  <Icon />
+                  <span>{step.title}</span>
+                </div>
+                <p>{step.description}</p>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  );
+}
 
 export default function HowItWorks() {
   return (
-    <section className="bg-black py-16 text-white w-full" id="how-it-works">
-      <h2 className="text-3xl font-bold text-center mb-10 text-yellow-400">How It Works</h2>
-      <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 px-4">
-        {/* For Users */}
-        <div>
-          <h3 className="text-2xl font-semibold mb-6">For Users</h3>
-          <ol className="space-y-4 list-decimal list-inside">
-            <li>
-              <span className="font-bold text-yellow-300">Open the Splash n Go App</span> and enter your location.
-            </li>
-            <li>
-              <span className="font-bold text-yellow-300">Request a Service:</span> Select your car wash or cleaning package.
-            </li>
-            <li>
-              <span className="font-bold text-yellow-300">Get Matched Instantly:</span> A nearby Splasher accepts and heads your way.
-            </li>
-            <li>
-              <span className="font-bold text-yellow-300">Enjoy a Gleaming Car:</span> Your car is cleaned at your location. Pay securely in-app!
-            </li>
-          </ol>
-        </div>
-        {/* For Splashers */}
-        <div>
-          <h3 className="text-2xl font-semibold mb-6">For Splashers</h3>
-          <ol className="space-y-4 list-decimal list-inside">
-            <li>
-              <span className="font-bold text-yellow-300">Get Notified:</span> Receive job requests in your area.
-            </li>
-            <li>
-              <span className="font-bold text-yellow-300">Accept Jobs:</span> Review and accept the jobs you want.
-            </li>
-            <li>
-              <span className="font-bold text-yellow-300">Provide Service & Get Paid:</span> Arrive, clean, and get paid directly through the app.
-            </li>
-          </ol>
-        </div>
+    <section className="how-section" id="how-it-works">
+      <h2 className="section-title">How It Works</h2>
+      <div className="gold-divider" />
+      <div className="how-grid">
+        <StepList title="For Users" steps={userSteps} />
+        <StepList title="For Splashers" steps={splasherSteps} />
       </div>
     </section>
   );

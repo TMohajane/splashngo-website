@@ -1,19 +1,51 @@
-import React from "react";
+import React, { useState } from "react";
+import { FaBars, FaTimes } from "react-icons/fa";
+
+const navLinks = [
+  { href: "#how-it-works", label: "How It Works" },
+  { href: "#download", label: "Download" },
+  { href: "#register", label: "Become a Splasher" },
+];
 
 export default function NavBar() {
+  const [isOpen, setIsOpen] = useState(false);
+
   return (
-    <nav className="w-full bg-black border-b border-yellow-200 fixed top-0 left-0 z-50">
-      <div className="max-w-7xl mx-auto px-4 flex items-center justify-between h-16">
-        <a href="/" className="flex items-center gap-2">
-          {/* Logo removed */}
-          <span className="text-white font-bold text-xl">
-            Splash <span className="text-gray-400 font-normal">N Go</span>
-          </span>
+    <nav className="nav-shell">
+      <div className="nav-inner">
+        <a href="/" className="nav-brand">
+          Splash <span>N Go</span>
         </a>
-        <div className="flex gap-6">
-          <a href="#how-it-works" className="text-yellow-300 hover:text-white font-semibold transition">How It Works</a>
-          <a href="#download" className="text-yellow-300 hover:text-white font-semibold transition">Download</a>
-          <a href="#register" className="text-yellow-300 hover:text-white font-semibold transition">Become a Splasher</a>
+
+        <button
+          className="nav-toggle"
+          onClick={() => setIsOpen((open) => !open)}
+          aria-label="Toggle navigation menu"
+        >
+          {isOpen ? <FaTimes /> : <FaBars />}
+        </button>
+
+        <div className="nav-links desktop-nav">
+          {navLinks.map((link) => (
+            <a key={link.href} href={link.href} className="nav-link nav-link-premium">
+              {link.label}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div className={`mobile-menu ${isOpen ? "open" : ""}`}>
+        <div className="mobile-menu-inner">
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="nav-link"
+              onClick={() => setIsOpen(false)}
+            >
+              {link.label}
+            </a>
+          ))}
         </div>
       </div>
     </nav>
